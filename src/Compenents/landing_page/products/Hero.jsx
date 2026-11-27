@@ -2,7 +2,7 @@ import React from "react";
 
 export default function Hero() {
   return (
-    <div className="container pt-5 mb-5">
+    <div className="container pt-5 mb-5 page-hero">
       <div className="text-center pt-4 ">
         <h1
           className="m-5 mb-0 p-5 pb-0 "

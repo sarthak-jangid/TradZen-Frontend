@@ -9,10 +9,10 @@ export default function CreateTicket() {
         </p>
       </div>
 
-      <div className="row p-3">
+      <div className="row p-3 ticket-grid">
         <div className="col-4 p-5 pt-0 mt-0 pb-0">
           <p className="fs-5 mb-2">
-            <i class="fa fa-plus-circle" aria-hidden="true"></i> Account Opening
+            <i className="fa fa-plus-circle" aria-hidden="true"></i> Account Opening
           </p>
           <a
             href=""
@@ -72,7 +72,7 @@ export default function CreateTicket() {
         </div>
         <div className="col-4 p-5 pt-0 mt-0 pb-0">
           <p className="fs-5 mb-2">
-            <i class="fa-regular fa-user"></i> Your Zerodha Account
+            <i className="fa-regular fa-user"></i> Your Zerodha Account
           </p>
           <a
             href=""
@@ -132,7 +132,7 @@ export default function CreateTicket() {
         </div>
         <div className="col-4 p-5 pt-0 mt-0 pb-0">
           <p className="fs-5 mb-2">
-            <i class="fa-regular fa-lines-leaning"></i> Kite
+            <i className="fa-regular fa-lines-leaning"></i> Kite
           </p>
           <a
             href=""
@@ -204,7 +204,7 @@ export default function CreateTicket() {
 
         <div className="col-4 p-5 pt-0 mt-0 ">
           <p className="fs-5 mb-2">
-            <i class="fa-regular fa-folder-closed"></i> Funds
+            <i className="fa-regular fa-folder-closed"></i> Funds
           </p>
           <a
             href=""
@@ -322,7 +322,7 @@ export default function CreateTicket() {
         </div>
         <div className="col-4 p-5 pt-0 mt-0">
           <p className="fs-5 mb-2">
-            <i class="fa-solid fa-coins"></i> Coin
+            <i className="fa-solid fa-coins"></i> Coin
           </p>
           <a
             href=""

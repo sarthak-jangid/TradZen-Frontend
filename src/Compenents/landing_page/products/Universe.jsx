@@ -1,8 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../../useAuth";
 
 export default function Universe() {
-  const token = localStorage.getItem("token");
+  const { isAuthenticated, isAuthLoading } = useAuth();
 
   return (
     <div
@@ -39,14 +40,13 @@ export default function Universe() {
         partner platforms
       </p>
       <div
-        className="row p-5 mt-5"
+        className="row p-5 mt-5 universe-grid"
         style={{
           position: "relative",
         }}
       >
         <div className="col-4 text-center">
-          <a
-            href="#"
+          <div
             style={{
               textDecoration: "none",
               textAlign: "center",
@@ -106,11 +106,10 @@ export default function Universe() {
                 strategies without coding.
               </span>
             </a>
-          </a>
+          </div>
         </div>
         <div className="col-4 text-center">
-          <a
-            href="#"
+          <div
             style={{
               textDecoration: "none",
               textAlign: "center",
@@ -172,12 +171,11 @@ export default function Universe() {
                 baskets of stocks on ETFs.
               </span>
             </a>
-          </a>
+          </div>
         </div>
 
         <div className="col-4 text-center mb-5">
-          <a
-            href="#"
+          <div
             style={{
               textDecoration: "none",
               textAlign: "center",
@@ -237,9 +235,9 @@ export default function Universe() {
                 and no mis-selling.
               </span>
             </a>
-          </a>
+          </div>
         </div>
-        {!token && (
+        {!isAuthenticated && !isAuthLoading && (
           <Link
             to={"/signup"}
             className="btn btn-primary mt-4 fs-5 p-2 mb-5"

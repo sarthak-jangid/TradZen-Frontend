@@ -1,12 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../useAuth";
 
 export default function OpenAccount() {
-  const token = localStorage.getItem("token");
+  const { isAuthenticated, isAuthLoading } = useAuth();
 
   return (
     <div className="container mt-5 mb-5 ">
-      {!token && (
+      {!isAuthenticated && !isAuthLoading && (
         <div className="row text-center">
           <h1
             style={{

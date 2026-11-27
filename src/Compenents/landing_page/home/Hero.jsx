@@ -1,17 +1,18 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../../useAuth";
 
 export default function Hero() {
-  const token = localStorage.getItem("token");
+  const { isAuthenticated, isAuthLoading } = useAuth();
   return (
-    <div className="container pt-5 mb-5 ">
+    <div className="container pt-5 mb-5 page-hero">
       <div className="row text-center">
         <img
-          className="p-5 mb-4"
+          className="home-hero-image p-5 mb-4"
           src="media\images\homeHero.png"
           alt="hero image"
         />
-        {!token && (
+        {!isAuthenticated && !isAuthLoading && (
           <div>
             <h1
               style={{

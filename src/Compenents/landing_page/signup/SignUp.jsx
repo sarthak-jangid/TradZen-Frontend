@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "./signup.css";
+import { API_BASE_URL, DASHBOARD_URL } from "../../../api";
+import { useAuth } from "../../../useAuth";
 
 const Signup = () => {
-  const navigate = useNavigate();
+  const { setUser } = useAuth();
   const [inputValue, setInputValue] = useState({
     email: "",
     password: "",
@@ -36,25 +38,24 @@ const Signup = () => {
     setIsSigning(true);
     try {
       const { data } = await axios.post(
-        "https://tradzen-backend.onrender.com/signup",
+        `${API_BASE_URL}/signup`,
         {
           ...inputValue,
         },
         { withCredentials: true }
       );
-      const { success, message, token } = data;
+      const { success, message, user } = data;
       if (success) {
         handleSuccess(message);
-        localStorage.setItem("token", token);
+        setUser(user);
         setTimeout(() => {
-          window.location.href = "https://tradzen-dashboard.onrender.com"; //   Cross-app redirect
+          window.location.href = DASHBOARD_URL;
         }, 1000);
       } else {
         handleError(message);
       }
     } catch (error) {
       // console.log(error);
-      setIsSigning(false);
       if (
         error.response &&
         error.response.data &&
@@ -64,6 +65,8 @@ const Signup = () => {
       } else {
         handleError("Something went wrong. Please try again.");
       }
+    } finally {
+      setIsSigning(false);
     }
     setInputValue({
       ...inputValue,

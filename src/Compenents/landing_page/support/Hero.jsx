@@ -2,7 +2,7 @@ import React from "react";
 
 export default function Hero() {
   return (
-    <section className="container-fluid" id="supportHero">
+    <section className="container-fluid page-hero" id="supportHero">
       <div className="container p-5">
         <div className="hero-wrapper pt-4  m-5">
           <h5 id="support-portal">Support Portal</h5>
@@ -17,7 +17,7 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="row m-5 ">
+        <div className="row m-5 support-layout">
           <div className="col-7 p-0">
             <h2 className="support-subheading">
               Search for an answer or browse help topics to create a ticket
@@ -31,7 +31,7 @@ export default function Hero() {
               />
 
               <span>
-                <i class="fa fa-search search-image" aria-hidden="true"></i>
+                <i className="fa fa-search search-image" aria-hidden="true"></i>
               </span>
             </div>
             <div className="super-links">

@@ -10,7 +10,7 @@ export default function RightSection({
 }) {
   return (
     <div
-      className="container p-5"
+      className="container p-5 product-section"
       style={{
         position: "relative",
         width: "1100px",
@@ -20,8 +20,9 @@ export default function RightSection({
       }}
     >
       <div className="row between  mt-3 v-align ">
-        <div className="col-4 pt-5 mt-5">
+        <div className="col-4 pt-5 mt-5 product-copy">
           <h1
+            className="product-title"
             style={{
               marginTop: marginTopForTitle,
             }}
@@ -36,7 +37,7 @@ export default function RightSection({
             {description}
           </p>
           <div
-            className="mb-4"
+            className="mb-4 product-actions"
             style={{
               width: "83%",
               display: "flex",
@@ -58,7 +59,7 @@ export default function RightSection({
         <div className="col-1"></div>
 
         <div
-          className="col-7 p-0"
+          className="col-7 p-0 product-image"
           style={{
             flexBasis: "56.6666666667%",
             width: "56.6666666667%",

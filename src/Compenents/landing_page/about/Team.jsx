@@ -12,12 +12,13 @@ export default function Team() {
       <h2 className="m-5 mb-3 text-center">People</h2>
 
       <div className="row ">
-        <div className="col-5 mt-5 text-center ">
+        <div className="col-5 mt-5 text-center team-profile">
           <div
             style={{
               marginLeft: "30%",
               width: "75%",
             }}
+            className="team-profile-copy"
           >
             <img src="media\images\nithinKamath.jpg" alt="CEO-Image" style={{
               borderRadius:"50%",
@@ -28,12 +29,13 @@ export default function Team() {
             <p className="left-para">Founder, CEO</p>
           </div>
         </div>
-        <div className="col mt-5 ">
+        <div className="col mt-5 team-bio">
           <div
             style={{
               width: "75%",
               marginLeft:"6.7%"
             }}
+            className="team-bio-copy"
           >
             <p className="right-para">
               Nithin bootstrapped and founded Zerodha in 2010 to overcome the

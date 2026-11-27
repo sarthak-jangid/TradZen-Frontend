@@ -40,6 +40,19 @@ npm install
 
 npm run dev
 
+## Backend and dashboard URLs
+
+The app reads `VITE_API_URL` and `VITE_DASHBOARD_URL` from `.env`. Copy
+`.env.example` to `.env`, then set the backend and dashboard addresses. For
+local development with the backend on port `3002` and dashboard on port
+`5174`, use:
+
+```env
+VITE_API_URL=http://localhost:3002
+VITE_DASHBOARD_URL=http://localhost:5174
+```
+
+Restart Vite after changing `.env`.
 
 ## 🔗 Related Repositories
 

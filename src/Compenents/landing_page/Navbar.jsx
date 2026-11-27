@@ -1,46 +1,53 @@
 import React from "react";
 import "./navbar.css";
-import { Link, Navigate, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useState } from "react";
+import { API_BASE_URL, DASHBOARD_URL } from "../../api";
+import { useAuth } from "../../useAuth";
 
 export default function Navbar() {
   const location = useLocation();
-  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
+  const navigate = useNavigate();
+  const { user, setUser, isAuthenticated, isAuthLoading } = useAuth();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const closeMobileMenu = () => setIsMobileMenuOpen(false);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setIsDropdownOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
     const isLoggedOut = queryParams.get("logout");
 
     if (isLoggedOut === "true") {
-      localStorage.removeItem("token");
-      setIsLoggedIn(false);
-      window.history.replaceState({}, document.title, "/");
+      setUser(null);
+      navigate("/", { replace: true });
     }
-  }, [location]);
+  }, [location.search, navigate, setUser]);
 
-  const token = localStorage.getItem("token");
   const handleLogOut = async () => {
     try {
-      await axios.get("https://tradzen-backend.onrender.com/logout", {
-        withCredentials: true, // important for cookies
+      await axios.get(`${API_BASE_URL}/logout`, {
+        withCredentials: true,
       });
 
-      // Clear token from localStorage
-      localStorage.removeItem("token");
+      setUser(null);
 
-      // Show toast message
       toast.success("Logout successful", {
         position: "bottom-right",
       });
 
       setTimeout(() => {
-        window.location.href = "https://tradzen-frontend-1.onrender.com/";
-      }, 1500); // 1.5 seconds delay
+        navigate("/");
+      }, 1000);
     } catch (err) {
       console.error("Logout error", err);
 
@@ -66,6 +73,7 @@ export default function Navbar() {
         <Link
           className="navbar-brand"
           to="/"
+          onClick={closeMobileMenu}
           style={{
             paddingLeft: "4%",
           }}
@@ -97,20 +105,23 @@ export default function Navbar() {
         <button
           className="navbar-toggler"
           type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
           aria-controls="navbarSupportedContent"
-          aria-expanded="false"
+          aria-expanded={isMobileMenuOpen}
           aria-label="Toggle navigation"
+          onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
         >
           <span className="navbar-toggler-icon"></span>
         </button>
-        <div className="collapse navbar-collapse" id="navbarSupportedContent">
+        <div
+          className={`collapse navbar-collapse${isMobileMenuOpen ? " show" : ""}`}
+          id="navbarSupportedContent"
+        >
           <form className="d-flex">
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
               <li className="nav-item">
                 <NavLink
                   to="/about"
+                  onClick={closeMobileMenu}
                   className={({ isActive }) =>
                     "nav-link" + (isActive ? " active-link" : "")
                   }
@@ -121,6 +132,7 @@ export default function Navbar() {
               <li className="nav-item">
                 <NavLink
                   to="/products"
+                  onClick={closeMobileMenu}
                   className={({ isActive }) =>
                     "nav-link" + (isActive ? " active-link" : "")
                   }
@@ -131,6 +143,7 @@ export default function Navbar() {
               <li className="nav-item">
                 <NavLink
                   to="/pricing"
+                  onClick={closeMobileMenu}
                   className={({ isActive }) =>
                     "nav-link" + (isActive ? " active-link" : "")
                   }
@@ -141,6 +154,7 @@ export default function Navbar() {
               <li className="nav-item">
                 <NavLink
                   to="/support"
+                  onClick={closeMobileMenu}
                   className={({ isActive }) =>
                     "nav-link" + (isActive ? " active-link" : "")
                   }
@@ -149,7 +163,7 @@ export default function Navbar() {
                 </NavLink>
               </li>
               <li></li>
-              {!token && (
+              {!isAuthLoading && !isAuthenticated && (
                 <li
                   className="nav-item"
                   style={{
@@ -158,21 +172,26 @@ export default function Navbar() {
                 >
                   <Link
                     to="/signup"
+                    onClick={closeMobileMenu}
                     className="btn btn-outline-primary me-2 custom-auth-btn"
                   >
                     Signup
                   </Link>
                 </li>
               )}
-              {!token && (
+              {!isAuthLoading && !isAuthenticated && (
                 <li className="nav-item">
-                  <Link to="/login" className="btn btn-primary custom-auth-btn">
+                  <Link
+                    to="/login"
+                    onClick={closeMobileMenu}
+                    className="btn btn-primary custom-auth-btn"
+                  >
                     Login
                   </Link>
                 </li>
               )}
 
-              {token && (
+              {!isAuthLoading && isAuthenticated && (
                 <li className="nav-item dropdown custom-dropdown">
                   <a
                     className="nav-link "
@@ -183,7 +202,8 @@ export default function Navbar() {
                     aria-expanded={isDropdownOpen}
                     onClick={() => setIsDropdownOpen((prev) => !prev)} //  toggle state
                   >
-                    <i className="bi bi-person-circle me-2"></i> Profile
+                    <i className="bi bi-person-circle me-2"></i>{" "}
+                    {user?.username || "Profile"}
                     <span
                       style={{
                         transform: isDropdownOpen
@@ -208,7 +228,7 @@ export default function Navbar() {
                     <li>
                       <Link
                         className="dropdown-item"
-                        to="https://tradzen-dashboard.onrender.com"
+                        to={DASHBOARD_URL}
                       >
                         Dashboard
                       </Link>

@@ -12,7 +12,7 @@ export default function LeftSection({
 }) {
   return (
     <div
-      className="container p-5 pt-3"
+      className="container p-5 pt-3 product-section"
       style={{
         position: "relative", 
         width: "1100px",
@@ -31,7 +31,7 @@ export default function LeftSection({
           />
         </div>
         <div className="col-2"></div>
-        <div className="col-4 pt-5 ">
+        <div className="col-4 pt-5 product-copy">
           <h1>{productName}</h1>
           <p
             style={{
@@ -41,7 +41,7 @@ export default function LeftSection({
             {description}
           </p>
           <div
-            className="mb-4"
+            className="mb-4 product-actions"
             style={{
               width: "83%",
               display: "flex",
@@ -67,7 +67,7 @@ export default function LeftSection({
               {learnMore}
             </a>
           </div>
-          <div>
+          <div className="product-store-badges">
             <img src={googlePlay} alt="googole play store image" />
             <img
               style={{

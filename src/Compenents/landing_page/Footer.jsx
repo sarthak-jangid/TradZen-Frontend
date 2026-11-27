@@ -10,7 +10,7 @@ export default function Footer() {
       }}
     >
       <div className="container p-5 pb-1">
-        <div className="row p-5 between">
+        <div className="row p-5 between footer-columns">
           <div className="col">
             <img
               src="media\images\trend.png"
@@ -175,7 +175,7 @@ export default function Footer() {
             <br />
           </div>
         </div>
-        <div className="p-5 pt-0 pb-0 footer-para">
+        <div className="p-5 pt-0 pb-0 footer-para footer-legal">
           <p className="text-muted">
             Zerodha Broking Ltd.: Member of NSE, BSE​ &​ MCX – SEBI Registration
             no.: INZ000031633 CDSL/NSDL: Depository services through Zerodha

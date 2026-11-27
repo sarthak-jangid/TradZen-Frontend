@@ -3,7 +3,7 @@ import React from "react";
 export default function Hero() {  
   return (
     <div
-      className="container pt-5  "
+      className="container pt-5 page-hero"
       style={{
         position: "relative",
         width: "1100px",

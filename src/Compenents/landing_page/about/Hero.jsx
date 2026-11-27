@@ -3,13 +3,13 @@ import "./hero.css";
 export default function Hero() {
   return (
     <div
-      className="container pt-5"
+      className="container pt-5 page-hero"
       style={{
         display: "block",
         color: "#424242",
       }}
     >
-      <h2 className="m-5 p-5 text-center">
+      <h2 className="about-page-title m-5 p-5 text-center">
         We pioneered the discount broking model in India. <br />
         Now, we are breaking ground with our technology.
       </h2>
@@ -21,6 +21,7 @@ export default function Hero() {
               marginLeft: "30%",
               width: "75%",
             }}
+            className="about-copy"
           >
             <p className="left-para">
               We kick-started operations on the 15th of August, 2010 with the
@@ -45,6 +46,7 @@ export default function Hero() {
             style={{
               width: "75%",
             }}
+            className="about-copy"
           >
             <p className="right-para">
               In addition, we run a number of popular open online educational

@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
-// import "./login.css"
+import "./login.css";
+import { API_BASE_URL, DASHBOARD_URL } from "../../../api";
+import { useAuth } from "../../../useAuth";
 
 const Login = () => {
-  const navigate = useNavigate();
+  const { setUser } = useAuth();
   const [inputValue, setInputValue] = useState({
     email: "",
     password: "",
@@ -36,30 +38,26 @@ const Login = () => {
     setIsLogIning(true);
     try {
       const { data } = await axios.post(
-        "https://tradzen-backend.onrender.com/login",
+        `${API_BASE_URL}/login`,
         {
           ...inputValue,
         },
         { withCredentials: true }
       );
       // console.log(data);
-      const { success, message, token } = data;
-      // console.log(message);
+      const { success, message, user } = data;
 
       if (success) {
-        console.log("else");
         handleSuccess(message);
-        localStorage.setItem("token", token);
+        setUser(user);
         setTimeout(() => {
-          window.location.href = "https://tradzen-dashboard.onrender.com/"; //  Cross-app redirect
-        }, 1000);
+          window.location.href = DASHBOARD_URL;
+        }, 500);
       } else {
         handleError(message);
       }
     } catch (error) {
       // console.log(error);
-      setIsLogIning(false);
-
       // Axios might send a response with error details
       if (
         error.response &&
@@ -70,6 +68,8 @@ const Login = () => {
       } else {
         handleError("Something went wrong. Please try again.");
       }
+    } finally {
+      setIsLogIning(false);
     }
     setInputValue({
       ...inputValue,
@@ -89,8 +89,8 @@ const Login = () => {
         boxSizing: "border-box",
       }}
     >
-      <div className="row">
-        <div className="col-7">
+      <div className="row login-layout">
+        <div className="col-7 login-illustration">
           <div>
             <img className="mt-4" src="media\images\account_open.svg" alt="" />
           </div>
@@ -117,7 +117,7 @@ const Login = () => {
             </a>
           </p>
         </div>
-        <div className="col-5 form-parent">
+        <div className="col-5 form-parent login-form">
           <div className="form_container container p-5">
             <h2>Login Account</h2>
             <form onSubmit={handleSubmit}>
