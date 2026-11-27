@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
@@ -12,18 +12,18 @@ const Login = () => {
     email: "",
     password: "",
   });
-  const [isLogIning, setIsLogIning] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
   const { email, password } = inputValue;
   const handleOnChange = (e) => {
     const { name, value } = e.target;
-    setInputValue({
-      ...inputValue,
+    setInputValue((currentValue) => ({
+      ...currentValue,
       [name]: value,
-    });
+    }));
   };
 
   const handleError = (err) => {
-    // console.log("work");
     toast.error(err, {
       position: "bottom-left",
     });
@@ -35,7 +35,12 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLogIning(true);
+    if (isSubmittingRef.current) return;
+
+    isSubmittingRef.current = true;
+    setIsSubmitting(true);
+    let isRedirecting = false;
+
     try {
       const { data } = await axios.post(
         `${API_BASE_URL}/login`,
@@ -44,10 +49,10 @@ const Login = () => {
         },
         { withCredentials: true }
       );
-      // console.log(data);
       const { success, message, user } = data;
 
       if (success) {
+        isRedirecting = true;
         handleSuccess(message);
         setUser(user);
         setTimeout(() => {
@@ -57,8 +62,6 @@ const Login = () => {
         handleError(message);
       }
     } catch (error) {
-      // console.log(error);
-      // Axios might send a response with error details
       if (
         error.response &&
         error.response.data &&
@@ -69,13 +72,11 @@ const Login = () => {
         handleError("Something went wrong. Please try again.");
       }
     } finally {
-      setIsLogIning(false);
+      if (!isRedirecting) {
+        isSubmittingRef.current = false;
+        setIsSubmitting(false);
+      }
     }
-    setInputValue({
-      ...inputValue,
-      email: "",
-      password: "",
-    });
   };
 
   return (
@@ -122,30 +123,36 @@ const Login = () => {
             <h2>Login Account</h2>
             <form onSubmit={handleSubmit}>
               <div>
-                <label htmlFor="email">Email</label>
+                <label htmlFor="login-email">Email</label>
                 <input
+                  id="login-email"
                   type="email"
                   name="email"
                   value={email}
                   placeholder="Enter your email"
                   onChange={handleOnChange}
                   autoComplete="email"
+                  disabled={isSubmitting}
+                  required
                 />
               </div>
 
               <div>
-                <label htmlFor="password">Password</label>
+                <label htmlFor="login-password">Password</label>
                 <input
+                  id="login-password"
                   type="password"
                   name="password"
                   value={password}
                   placeholder="Enter your password"
                   onChange={handleOnChange}
                   autoComplete="current-password"
+                  disabled={isSubmitting}
+                  required
                 />
               </div>
-              <button type="submit">
-                {isLogIning ? "Submiting" : "Submit"}
+              <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
+                {isSubmitting ? "Signing in..." : "Submit"}
               </button>
               <span>
                 Already have an account? <Link to={"/signup"}>SignUp</Link>
